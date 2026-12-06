@@ -1,0 +1,93 @@
+:root {
+  --sky: #8fcdea;
+  --sky-deep: #4c9fd0;
+  --leaf: #3f7a37;
+  --leaf-deep: #28552b;
+  --grass: #9dc255;
+  --grass-soft: #cfe38c;
+  --corn: #f4bd33;
+  --corn-light: #ffe08a;
+  --barn: #b63d2c;
+  --barn-deep: #85291f;
+  --paper: #fbefd2;
+  --wood: #8c5a32;
+  --wood-deep: #56361f;
+  --ink: #34210f;
+
+  --font-title: 'Chango', 'Grandstander Variable', system-ui, sans-serif;
+  --font-round: 'Grandstander Variable', 'Andika', system-ui, sans-serif;
+  --font-text: 'Andika', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--leaf-deep);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-round); line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(1.95rem, 1.25rem + 3vw, 3.4rem); font-weight: 850; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; cursor: pointer; }
+::selection { background: var(--corn); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 7px var(--corn-light); }
+[tabindex='-1']:focus { outline: none; box-shadow: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed; z-index: 100; top: 0.5rem; left: 0.5rem;
+  padding: 0.6rem 1rem; border-radius: 0.8rem;
+  background: var(--paper); color: var(--ink); font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Botão principal: tábua pintada de vermelho-celeiro */
+.btn {
+  --btn: var(--barn);
+  --btn-edge: var(--barn-deep);
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.5rem; padding: 0.85rem 1.6rem 0.95rem;
+  border: 3px solid var(--btn-edge);
+  border-radius: 1.5rem 1.15rem 1.6rem 1.2rem / 1.2rem 1.6rem 1.15rem 1.5rem;
+  background: linear-gradient(176deg, rgb(255 240 200 / 0.2), transparent 55%), var(--btn);
+  color: #fff7e4;
+  font: 850 1.05rem/1.15 var(--font-round);
+  text-align: center; text-decoration: none; text-transform: uppercase; letter-spacing: 0.03em;
+  box-shadow: 0 0.38rem 0 var(--btn-edge), 0 0.9rem 1.4rem -0.4rem rgb(40 20 8 / 0.55);
+  transition: transform 0.18s var(--ease-pop), box-shadow 0.18s var(--ease-out), filter 0.2s;
+}
+.btn:hover { transform: translateY(-2px) rotate(-0.6deg); filter: brightness(1.07); }
+.btn:active { transform: translateY(0.32rem); box-shadow: 0 0.06rem 0 var(--btn-edge), 0 0.3rem 0.6rem -0.3rem rgb(40 20 8 / 0.55); }
+.btn[aria-disabled='true'] { --btn: #7d5c46; --btn-edge: #523a2a; }
+
+/* Movimento ambiente */
+@keyframes sway { 0%, 100% { rotate: -2.4deg; } 50% { rotate: 2.8deg; } }
+@keyframes wind { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-1.5deg); } }
+@keyframes drift { from { transform: translateX(-120%); } to { transform: translateX(calc(100vw + 20%)); } }
+@keyframes breathe { 0%, 100% { scale: 1 1; } 50% { scale: 1.012 0.985; } }
+.sway { transform-origin: 50% 100%; animation: sway 5.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.001ms !important;
+  }
+}

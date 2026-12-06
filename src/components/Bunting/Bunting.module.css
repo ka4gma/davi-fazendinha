@@ -1,0 +1,3 @@
+.bunting { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; filter: drop-shadow(0 4px 3px rgb(30 15 20 / 0.25)); }
+.flag { transform-box: fill-box; transform-origin: 50% 0; animation: flutter 3.6s ease-in-out infinite; }
+@keyframes flutter { 0%, 100% { rotate: -6deg; } 50% { rotate: 7deg; } }

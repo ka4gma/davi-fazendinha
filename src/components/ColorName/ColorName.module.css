@@ -1,0 +1,9 @@
+.name { display: block; white-space: nowrap; filter: drop-shadow(0 0.07em 0 #3a1f0d) drop-shadow(0 0.08em 0.06em rgb(30 14 4 / 0.55)); }
+.letter {
+  display: inline-block;
+  color: var(--color);
+  -webkit-text-stroke: 0.16em #fffdf4; paint-order: stroke fill;
+  margin-inline: 0.012em;
+}
+.letter:nth-child(odd) { rotate: -4deg; }
+.letter:nth-child(even) { rotate: 4deg; translate: 0 0.03em; }

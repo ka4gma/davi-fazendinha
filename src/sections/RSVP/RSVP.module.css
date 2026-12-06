@@ -1,0 +1,47 @@
+.scene {
+  position: relative;
+  display: flex; flex-direction: column;
+  padding-top: clamp(4rem, 8vw, 6.5rem);
+  background: linear-gradient(180deg, transparent 30%, rgb(255 236 170 / 0.75) 70%, #ffe6a8), var(--rays) center top / cover, #ffc42e;
+  overflow: clip;
+}
+.copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; max-width: 34rem; margin: 0 auto; padding: 0 1.1rem; text-align: center; }
+.copy h2 { color: #6c2016; }
+.text { max-width: 32ch; margin-top: 0.9rem; font-size: 1.125rem; }
+.letter { width: 100%; max-width: 25rem; margin-top: 1.7rem; }
+.letter > div {
+  padding: 1rem 1.3rem 1.2rem;
+  border-radius: 1.4rem 1.6rem 1.5rem 0.35rem;
+  background: var(--paper) center / cover;
+  rotate: -1.2deg;
+  box-shadow: 0 1.1rem 1.3rem -0.8rem rgb(110 55 10 / 0.65);
+}
+.caption { font: 800 0.82rem/1.5 var(--font-round); color: var(--leaf-deep); }
+.letter blockquote { margin: 0.35rem 0 0; font-size: 1.05rem; line-height: 1.55; }
+.confirm { margin-top: 1.7rem; }
+.state { max-width: 30ch; margin-top: 1.2rem; padding: 0.7rem 1rem 0.8rem; border: 2.5px dashed #8a5a22; border-radius: 1rem; background: rgb(255 249 230 / 0.85); font-size: 0.95rem; line-height: 1.5; color: #4d2f12; }
+.state strong { display: block; }
+.state span { font-weight: 700; white-space: nowrap; }
+.state[data-nudge='true'] { animation: wiggle 0.5s var(--ease-out); }
+@keyframes wiggle { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -3px 0; } }
+
+.yard { --u: min(1vw, 6.2px); position: relative; height: calc(var(--u) * 78); margin-top: 1rem; }
+.yard > * { position: absolute; }
+.hills { left: 50%; bottom: 36%; width: max(100%, calc(var(--u) * 180)); max-width: none; height: auto; translate: -50% 0; filter: saturate(1.35) brightness(1.06); }
+.ground { inset: 52% 0 0; background: linear-gradient(180deg, #a9bb4e, #6f9a3a); border-radius: 50% 50% 0 0 / 1.6rem 1.6rem 0 0; }
+.fence { left: 0; right: 0; bottom: 30%; height: calc(var(--u) * 17); background: left bottom / auto 100% repeat-x; }
+.mailbox { width: calc(var(--u) * 41); height: auto; left: calc(50% - var(--u) * 20); bottom: 8%; z-index: 2; }
+.mailbox[data-nudge='true'] { animation: shake 0.7s var(--ease-out); transform-origin: 50% 100%; }
+@keyframes shake { 20% { rotate: -5deg; } 45% { rotate: 4deg; } 70% { rotate: -2deg; } }
+.meadow { left: 0; right: 0; bottom: calc(var(--u) * -9); height: calc(var(--u) * 25); background: center bottom / auto 100% repeat-x; z-index: 4; pointer-events: none; }
+
+@media (min-width: 960px) {
+  .scene { display: grid; grid-template-columns: 1fr 1fr; align-items: end; padding-top: 5rem; min-height: 40rem; }
+  .copy { align-self: center; justify-self: end; padding-bottom: 5rem; margin-inline: 0 1rem; }
+  .yard { --u: min(0.62vw, 7.4px); position: static; align-self: stretch; height: auto; margin: 0; }
+  .hills { left: 0; width: 100%; translate: none; bottom: 12rem; }
+  .ground { inset: auto 0 0; height: 15rem; border-radius: 0; }
+  .fence { bottom: 9rem; height: 7.5rem; }
+  .mailbox { left: calc(75% - var(--u) * 20); bottom: 2.6rem; }
+  .meadow { bottom: -3.5rem; height: 9rem; }
+}

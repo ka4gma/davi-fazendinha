@@ -1,0 +1,3 @@
+Coloque aqui a foto do Davi ou uma arte que a familia tenha autorizacao para usar na pagina do convite.
+Depois informe o nome do arquivo em src/config/party.ts (ver README).
+Imagens de personagens vao em public/assets/characters.

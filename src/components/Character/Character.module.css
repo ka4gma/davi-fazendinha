@@ -1,0 +1,55 @@
+.slot {
+  --x: var(--mx); --y: var(--my); --w: var(--mw);
+  position: absolute;
+  left: calc(var(--cx, 50%) + var(--u) * var(--x));
+  bottom: calc(var(--u) * var(--y));
+  width: calc(var(--u) * var(--w));
+  height: calc(var(--u) * var(--w) * var(--ratio));
+  translate: -50% 0;
+  pointer-events: none;
+}
+.slot[data-anchor='left'] { left: calc(var(--u) * var(--x)); }
+.slot[data-anchor='right'] { left: calc(100% + var(--u) * var(--x)); }
+@media (min-width: 960px) {
+  .slot { --x: var(--wx); --y: var(--wy); --w: var(--ww); }
+}
+
+/* janela com a base fechada: quem sobe vem de trás do cenário, sem aparecer por baixo dele */
+.window { width: 100%; height: 100%; clip-path: inset(-45% -70% 0 -70%); }
+.fill, .tilt, .idle, .button { display: block; width: 100%; height: 100%; }
+.tilt { rotate: var(--tilt); transform-origin: 50% 100%; }
+/* balanço só por giro e deslocamento leve */
+.idle { transform-origin: 50% 100%; animation: float 5.6s ease-in-out var(--delay) infinite; }
+@keyframes float { 0%, 100% { translate: 0 0; rotate: -1.1deg; } 50% { translate: 0 -1.4%; rotate: 1.1deg; } }
+
+.button { padding: 0; border: 0; background: none; border-radius: 1.5rem; pointer-events: auto; }
+.button img, .jump > img { width: 100%; height: 100%; transform-origin: 50% 100%; filter: drop-shadow(0 0.5rem 0.5rem rgb(30 20 8 / 0.3)); }
+.jump { display: block; width: 100%; height: 100%; animation: jump 0.65s var(--ease-out); }
+@keyframes jump { 35% { translate: 0 -8%; } 70% { translate: 0 1%; } }
+
+/* marca de lugar, só em desenvolvimento: discreta e sem nenhuma figura */
+.placeholder {
+  width: 100%; height: 100%;
+  border: 2px dashed rgb(255 255 255 / 0.85);
+  border-radius: 48% 48% 0.9rem 0.9rem / 34% 34% 0.9rem 0.9rem;
+  background: rgb(255 250 233 / 0.28);
+  box-shadow: 0 0 0 1px rgb(52 33 15 / 0.35);
+}
+.tag {
+  position: absolute; left: 50%; top: 12%; translate: -50% 0;
+  display: flex; align-items: center; gap: 0.25rem;
+  padding: 0.1rem 0.45rem 0.1rem 0.1rem; border-radius: 1rem;
+  background: rgb(255 250 233 / 0.92); color: var(--ink);
+  font: 600 0.62rem/1.5 var(--font-text); white-space: nowrap;
+}
+.tag b { display: grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--ink); color: #fffaeb; font: 800 0.66rem var(--font-round); }
+
+.bubble {
+  position: absolute; left: 50%; bottom: 100%;
+  translate: -50% 0.5rem; scale: 0.6; opacity: 0;
+  pointer-events: none; white-space: nowrap;
+  border-radius: 1.2rem 1.4rem 1.3rem 0.3rem;
+  font: 800 0.95rem/1.2 var(--font-round); color: var(--ink);
+  transition: opacity 0.2s, scale 0.3s var(--ease-pop), translate 0.3s var(--ease-pop);
+}
+.bubble[data-show='true'] { opacity: 1; scale: 1; translate: -50% 0; padding: 0.25rem 0.75rem 0.35rem; border: 2.5px solid var(--ink); background: #fffaeb; }

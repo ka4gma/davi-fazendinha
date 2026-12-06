@@ -1,0 +1,33 @@
+{
+  "name": "davi-fazendinha",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "art": "node art/paint.mjs",
+    "personagens": "node --experimental-strip-types tools/prepare-characters.ts",
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "e2e": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/grandstander": "^5.3.0",
+    "@fontsource/andika": "^5.3.0",
+    "@fontsource/chango": "^5.3.0",
+    "lucide-react": "^1.87.0",
+    "motion": "^15.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

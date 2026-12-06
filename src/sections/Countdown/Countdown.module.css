@@ -1,0 +1,51 @@
+.scene {
+  --field: clamp(10rem, 27vw, 19rem);
+  position: relative;
+  padding: clamp(4rem, 8vw, 6.5rem) 1rem calc(var(--field) - 3.2rem);
+  background: linear-gradient(180deg, #5aa9d6, #a5d8ec 55%, #fdeeb8);
+  text-align: center;
+  overflow: clip;
+}
+/* a palha do chão do paiol escorre para o céu do milharal */
+.straw { position: absolute; inset: -1px 0 auto; height: 4.5rem; background: center bottom / auto 100% repeat-x; scale: 1 -1; pointer-events: none; }
+.cloud { position: absolute; width: min(36vw, 17rem); height: auto; left: -3rem; top: 22%; opacity: 0.8; }
+.head { position: relative; max-width: 36rem; margin: 0 auto; }
+.head h2 { color: #10324a; }
+.head p { margin-top: 0.6rem; color: #173d55; font-weight: 700; }
+
+.signs {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 0.2rem 0.6rem;
+  max-width: 25rem; margin: 1.8rem auto 0; padding: 0;
+  list-style: none;
+}
+.signs li:nth-child(odd) { rotate: -2.2deg; }
+.signs li:nth-child(even) { rotate: 2deg; translate: 0 1.1rem; }
+.sign { position: relative; container-type: inline-size; }
+.sign img { width: 100%; height: auto; filter: drop-shadow(0 0.5rem 0.5rem rgb(40 25 5 / 0.3)); }
+.value {
+  position: absolute; left: 0; right: 0; top: 10%;
+  font: 400 24cqi/1.2 var(--font-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--corn-light);
+  -webkit-text-stroke: 2.4cqi #422310; paint-order: stroke fill;
+  animation: tick 0.45s var(--ease-pop);
+}
+.label { position: absolute; left: 0; right: 0; top: 43%; font: 850 10.5cqi/1.6 var(--font-round); color: #fff6df; text-shadow: 0 1px 2px #3a1f0d; }
+@keyframes tick { from { translate: 0 -12%; scale: 1.08; } }
+
+.party { position: relative; z-index: 2; max-width: 34rem; margin: 1.5rem auto 0; }
+.cake { width: min(52vw, 15rem); height: auto; margin: -1rem auto 0; }
+
+.field { position: absolute; left: 0; right: 0; bottom: 0; height: var(--field); pointer-events: none; }
+.corn { position: absolute; inset: 0; background: center bottom / auto 100% repeat-x; transform-origin: 50% 100%; animation: wind 7s ease-in-out infinite; }
+.cobLeft, .cobRight { position: absolute; bottom: 34%; width: clamp(3.4rem, 9vw, 7rem); height: auto; z-index: 3; }
+.cobLeft { left: 3%; }
+.cobRight { right: 3%; scale: -1 1; animation-delay: -2.4s; }
+
+@media (min-width: 760px) {
+  .signs { grid-template-columns: repeat(4, 1fr); max-width: 52rem; gap: 1rem; margin-top: 2.6rem; }
+  .signs li:nth-child(3) { translate: 0 -0.4rem; }
+  .signs li:nth-child(4) { translate: 0 1.6rem; }
+}

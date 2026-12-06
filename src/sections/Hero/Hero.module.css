@@ -1,0 +1,119 @@
+/* --u: unidade do cenário. Cresce com a largura, mas é limitada pela altura,
+   para a composição caber inteira em telas baixas e não esticar no desktop. */
+.hero {
+  --u: min(1vw, 0.54svh);
+  --world: calc(var(--u) * 82);
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  height: 100svh; min-height: 38rem;
+  overflow: clip;
+  background: #ffc42e center 68% / cover;
+}
+
+.title {
+  position: relative; z-index: 6;
+  display: flex; flex-direction: column; align-items: center;
+  width: min(94vw, 40rem);
+  padding-top: max(4.1rem, 6svh);
+  text-align: center;
+  transition: opacity 0.35s, scale 0.5s var(--ease-out);
+  /* a caixa do título é larga: só botão e link recebem toque, para não bloquear os personagens */
+  pointer-events: none;
+}
+.title a, .title button { pointer-events: auto; }
+.once {
+  max-width: 19rem;
+  font: 800 clamp(1.15rem, 0.9rem + 1.2vw, 1.55rem)/1.25 var(--font-round);
+  color: #4a2406;
+  text-shadow: 0 0 0.5rem #fff3b0, 0 0 1.2rem #ffe98a, 0 1px 0 #fff8cf;
+}
+.board {
+  position: relative;
+  width: min(100%, 31rem, 52svh);
+  margin-top: 0.2rem;
+  transform-origin: 50% 0;
+  animation: hang 7s ease-in-out infinite;
+  container-type: inline-size;
+}
+.board img { width: 100%; height: auto; filter: drop-shadow(0 0.8rem 0.7rem rgb(120 55 0 / 0.4)); }
+/* miolo escuro da placa */
+.name {
+  position: absolute; left: 9%; right: 9%; top: 23.5%; height: 57%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-title); font-weight: 400; line-height: 1;
+}
+.lead {
+  font-size: 7.6cqi; color: #fff4d6; rotate: -1.2deg;
+  -webkit-text-stroke: 0.9cqi #3f200c; paint-order: stroke fill;
+}
+.child { font-size: 22cqi; line-height: 1.08; margin-top: 0.4cqi; }
+@keyframes hang { 0%, 100% { rotate: -0.7deg; } 50% { rotate: 0.7deg; } }
+
+.enter { margin-top: 0; z-index: 1; }
+.quick {
+  margin-top: 0.85rem; padding: 0.35rem 0.9rem; border-radius: 2rem;
+  background: rgb(255 250 233 / 0.92); color: var(--ink);
+  font: 700 0.9rem/1.5 var(--font-round);
+  text-underline-offset: 0.2em;
+  min-height: 2.75rem; display: inline-flex; align-items: center;
+}
+
+.world { position: absolute; left: 0; right: 0; bottom: 0; height: var(--world); pointer-events: none; transform-origin: 50% 45%; transition: scale 0.75s cubic-bezier(0.5, 0, 0.8, 0.4); }
+.world > * { position: absolute; }
+.far { z-index: 1; left: 50%; bottom: 26%; width: max(100%, calc(var(--u) * 190)); translate: -50% 0; }
+.far img { width: 100%; height: auto; filter: saturate(1.35) brightness(1.06); }
+.near { z-index: 2; left: 50%; bottom: 0; width: max(100%, calc(var(--u) * 190)); max-width: none; height: calc(var(--u) * 44); object-fit: cover; object-position: 50% 0; translate: -50% 0; filter: saturate(1.3) brightness(1.05); }
+/* cerca de ponta a ponta: esconde a base de toda a turma */
+.palisade { z-index: 6; left: 0; bottom: 0; width: 100%; height: calc(var(--u) * 28); object-fit: cover; object-position: 50% 0; filter: drop-shadow(0 -0.3rem 0.5rem rgb(70 35 0 / 0.25)); }
+.hayLeft, .hayRight { z-index: 8; height: auto; max-width: none; filter: drop-shadow(0 0.4rem 0.4rem rgb(60 30 0 / 0.35)); }
+.hayLeft { width: calc(var(--u) * 24); left: calc(var(--cx, 50%) - var(--u) * 56); bottom: calc(var(--u) * -1); }
+.hayRight { width: calc(var(--u) * 32); left: calc(var(--cx, 50%) + var(--u) * 20); bottom: calc(var(--u) * -1); scale: -1 1; }
+.meadow { left: 0; right: 0; bottom: calc(var(--u) * -14); height: calc(var(--u) * 24); background: center bottom / auto 100% repeat-x; z-index: 10; transform-origin: 50% 100%; animation: wind 6.5s ease-in-out infinite; }
+.flowers { inset: 0; z-index: 9; }
+.flowers > * { position: absolute; bottom: calc(var(--u) * -2); height: auto; }
+.sunflower { left: -3%; width: calc(var(--u) * 12); aspect-ratio: 1 / 2.3; }
+.stem { position: absolute; bottom: 0; left: 12%; width: 76%; height: auto; }
+.head { position: absolute; top: 0; left: 0; width: 100%; height: auto; }
+.f1 { width: calc(var(--u) * 9); right: 0; animation-delay: -1.5s; }
+.f2 { width: calc(var(--u) * 8); left: 38%; bottom: calc(var(--u) * -5); animation-delay: -3s; }
+.f3 { width: calc(var(--u) * 8); left: 14%; bottom: calc(var(--u) * -4); animation-delay: -4s; }
+
+.hero[data-entering='true'] .world { scale: 1.55; }
+.hero[data-entering='true'] .title { opacity: 0; scale: 0.92; }
+
+/* Telas largas: a turma se espalha pela cerca e o título fica no céu. */
+@media (min-aspect-ratio: 1/1) {
+  .hero { --u: min(0.62vw, 1.02svh); --world: calc(var(--u) * 80); }
+  .title { padding-top: max(0.8rem, 2.5svh); }
+  .board { width: min(28rem, 43svh); }
+  .far { bottom: 8%; }
+  .near { height: calc(var(--u) * 36); }
+  .palisade { height: calc(var(--u) * 22); }
+  .hayLeft { width: calc(var(--u) * 28); left: calc(var(--cx, 50%) - var(--u) * 74); }
+  .hayRight { width: calc(var(--u) * 29); left: calc(var(--cx, 50%) + var(--u) * 47); bottom: calc(var(--u) * -3); }
+  /* a cena larga usa os ajustes largos dos pontos, também abaixo de 960 px */
+  .world > [data-slot] { --x: var(--wx); --y: var(--wy); --w: var(--ww); }
+  .once { max-width: 40rem; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 700px) {
+  .once { font-size: 1.1rem; }
+  .board { width: min(21rem, 43svh); }
+  .enter { min-height: 3rem; padding-block: 0.6rem 0.7rem; }
+  .quick { margin-top: 0.6rem; }
+}
+
+/* Celular deitado: título à esquerda, turma à direita, tudo na primeira dobra. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero { --u: min(0.5vw, 0.96svh); min-height: 20rem; align-items: flex-start; }
+  .title { width: 52%; padding-top: 0.7rem; }
+  .once { font-size: 0.95rem; max-width: 22rem; }
+  .board { width: min(17rem, 52svh); }
+  .enter { min-height: 2.9rem; padding-block: 0.5rem 0.6rem; font-size: 0.95rem; }
+  .quick { margin-top: 0.55rem; }
+  .world { --cx: 73%; }
+  .world > [data-slot] { --x: var(--mx); --y: var(--my); --w: var(--mw); }
+  .palisade { height: calc(var(--u) * 28); }
+  .hayLeft { display: none; }
+  .hayRight { width: calc(var(--u) * 32); left: calc(var(--cx) + var(--u) * 20); bottom: calc(var(--u) * -1); }
+  .sunflower { display: none; }
+}

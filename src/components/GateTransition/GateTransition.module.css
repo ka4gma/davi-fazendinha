@@ -1,0 +1,18 @@
+.stage { position: fixed; inset: 0; z-index: 60; perspective: 1400px; overflow: hidden; }
+.door { position: absolute; top: 0; bottom: 0; width: 50.4%; background-size: 600px 600px; box-shadow: 0 0 40px rgb(30 10 5 / 0.55); }
+.left { left: 0; transform-origin: 0 50%; --side: -1; }
+.right { right: 0; transform-origin: 100% 50%; --side: 1; }
+.door svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.door path { fill: none; stroke: #f6e6c4; stroke-width: 13px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.handle { position: absolute; top: calc(50% - 46px); width: 16px; height: 92px; border-radius: 10px; background: #3a2a24; box-shadow: inset 3px 3px 0 rgb(255 255 255 / 0.18); }
+.left .handle { right: 22px; }
+.right .handle { left: 22px; }
+.stage[data-phase='closing'] .door { animation: slam 0.55s var(--ease-out) both; }
+.stage[data-phase='opening'] .door { animation: swing 1.05s cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes slam { from { transform: translateX(calc(var(--side) * 101%)); } to { transform: none; } }
+@keyframes swing { 0%, 8% { transform: none; filter: brightness(1); } 100% { transform: rotateY(calc(var(--side) * -104deg)); filter: brightness(0.55); } }
+.skip {
+  position: absolute; left: 50%; translate: -50% 0; bottom: max(1.5rem, env(safe-area-inset-bottom));
+  min-height: 2.9rem; padding: 0.5rem 1.2rem; border: 2px solid var(--ink); border-radius: 2rem;
+  background: var(--paper); font: 700 0.95rem var(--font-round); color: var(--ink); white-space: nowrap;
+}

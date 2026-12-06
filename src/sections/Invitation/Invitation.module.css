@@ -1,0 +1,75 @@
+/* dentro do paiol: parede de ripas, arreios pendurados e chão de palha */
+.scene {
+  position: relative;
+  display: flex; flex-direction: column;
+  background: #7d4720 center top / 680px max(100%, 1134px);
+  overflow: clip;
+}
+/* a luz que entra pelas frestas fica no alto; embaixo a madeira escurece */
+.scene::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(45 18 4 / 0.12), rgb(45 18 4 / 0.38)); pointer-events: none; }
+.tack { position: absolute; z-index: 1; inset: 0 0 auto; height: clamp(9rem, 20vw, 13rem); background: center top / auto 100% repeat-x; filter: drop-shadow(0 0.6rem 0.5rem rgb(35 14 2 / 0.5)); }
+
+.stage {
+  position: relative; z-index: 3;
+  display: grid; justify-items: center; gap: 1.5rem;
+  width: min(100%, 68rem); margin: 0 auto;
+  padding: clamp(10.5rem, 22vw, 14.5rem) 1rem 0;
+}
+.lead { display: grid; justify-items: center; gap: 0.6rem; width: 100%; }
+/* palco da placa: unidade própria, para o ponto D acompanhar o tamanho dela */
+.signWrap { position: relative; width: min(100%, 27rem); container-type: inline-size; --u: 1cqi; }
+.sign { position: relative; z-index: 2; width: 100%; height: auto; filter: drop-shadow(0 0.9rem 0.8rem rgb(30 12 2 / 0.55)); }
+.name {
+  position: absolute; z-index: 3; left: 9%; right: 9%; top: 23.5%; height: 57%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-title); line-height: 1;
+}
+.name > span:first-child { font-size: 7.6cqi; color: #fff4d6; rotate: -1.2deg; -webkit-text-stroke: 0.9cqi #3f200c; paint-order: stroke fill; }
+.child { font-size: 22cqi; line-height: 1.08; margin-top: 0.4cqi; }
+
+.date {
+  position: relative; z-index: 3;
+  display: flex; flex-direction: column; align-items: center;
+  width: min(100%, 24rem); padding: 0.75rem 1.9rem 0.95rem;
+  background: linear-gradient(178deg, rgb(255 235 190 / 0.2), transparent 50%), #c9331f;
+  color: #fff9e8; rotate: -2deg;
+  clip-path: polygon(0 4%, 100% 0, calc(100% - 1.1rem) 50%, 100% 100%, 0 96%, 1.1rem 50%);
+}
+.weekday { font: 700 0.95rem/1.4 var(--font-round); color: #ffe79a; }
+.date time { font: 900 clamp(1.3rem, 0.7rem + 2.8vw, 1.7rem)/1.2 var(--font-round); text-transform: uppercase; text-wrap: balance; text-align: center; }
+
+.pageWrap { width: min(100%, 31rem); }
+.page {
+  position: relative;
+  padding: 1.6rem 1.35rem 1.9rem;
+  border-radius: 1.4rem 1.7rem 1.5rem 0.4rem;
+  background: var(--paper) center / cover;
+  text-align: center; rotate: 0.8deg;
+  box-shadow: 0 1.4rem 1.6rem -1rem rgb(25 10 0 / 0.85);
+}
+.page h2 { color: var(--barn-deep); }
+.text { max-width: 31ch; margin: 1rem auto 0; font-size: 1.125rem; }
+.theme { margin-top: 1rem; font: 800 1.05rem/1.4 var(--font-round); color: var(--leaf-deep); }
+.photo { width: 9rem; aspect-ratio: 1; margin: 0 auto 1rem; object-fit: cover; border: 0.4rem solid #fffaeb; border-radius: 46% 54% 50% 50%; rotate: -4deg; box-shadow: 0 0.6rem 1rem rgb(30 20 10 / 0.35); }
+.pressed { position: absolute; left: -0.4rem; bottom: -0.8rem; width: 3.4rem; height: auto; }
+
+/* o chão do paiol, onde a página pousa */
+.floor { position: relative; z-index: 2; height: 13rem; margin-top: -0.5rem; }
+.floor > * { position: absolute; }
+.floor img { filter: drop-shadow(0 0.5rem 0.5rem rgb(35 14 2 / 0.5)); }
+.straw { z-index: 2; left: 0; right: 0; bottom: 0; height: 6.5rem; background: center bottom / auto 100% repeat-x; }
+.can { z-index: 3; left: clamp(6.5rem, 21vw, 15rem); bottom: 2.4rem; width: clamp(3.4rem, 7vw, 5rem); height: auto; }
+.hay { z-index: 4; left: -1.5rem; bottom: 0.9rem; width: clamp(9rem, 22vw, 15rem); height: auto; }
+.hayRight { z-index: 4; right: -2rem; bottom: 0.3rem; width: clamp(8.5rem, 21vw, 13rem); height: auto; scale: -1 1; }
+.cob { z-index: 5; left: 44%; bottom: 0.8rem; width: 2.6rem; height: auto; rotate: 68deg; }
+
+/* pontos na borda: ficam sobre o chão e atrás do feno */
+.edge { z-index: 3; inset: auto 0 0; height: 0; --u: min(1vw, 5.6px); }
+.edge > * { z-index: 3; }
+
+@media (min-width: 900px) {
+  .stage { grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; }
+  .page { padding: 2.4rem 2.6rem 2.8rem; }
+  .text { font-size: 1.2rem; }
+  .floor { height: 14rem; }
+}

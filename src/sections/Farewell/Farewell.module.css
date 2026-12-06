@@ -1,0 +1,56 @@
+/* Festa dentro do paiol ao entardecer: madeira escura e luz quente nas frestas. */
+.scene {
+  position: relative;
+  background:
+    radial-gradient(90% 34% at 50% 64%, rgb(255 170 70 / 0.42), transparent 72%),
+    linear-gradient(180deg, rgb(38 14 20 / 0.7), rgb(55 22 8 / 0.42) 48%, rgb(32 13 4 / 0.55)),
+    var(--slats) center top / 680px max(100%, 1134px),
+    #5a3216;
+  overflow: clip;
+  text-align: center;
+}
+.lines { position: relative; padding-top: 6.5rem; }
+.line { display: flex; }
+.line > svg { flex: 1; min-width: 0; }
+.wide { display: none; }
+.second { position: absolute; left: -12%; width: 124%; top: 8.9rem; opacity: 0.92; }
+.copy { position: relative; z-index: 2; max-width: 40rem; margin: 3.4rem auto 0; padding: 0 1.2rem; }
+.copy h2 { color: #fff3cf; text-shadow: 0 0.18em 0.5em rgb(30 20 55 / 0.65); }
+.copy p { margin-top: 1rem; color: #ffe9b4; font: 700 1.35rem/1.4 var(--font-round); text-shadow: 0 2px 8px rgb(30 20 55 / 0.7); }
+
+.yard { --u: min(1vw, 9px); position: relative; height: calc(var(--u) * 82); margin-top: 0.5rem; }
+.yard > * { position: absolute; }
+.tack { z-index: 1; left: 0; right: 0; bottom: calc(var(--u) * 46); height: calc(var(--u) * 28); background: center top / auto 100% repeat-x; filter: brightness(0.8) drop-shadow(0 0.5rem 0.4rem rgb(25 9 0 / 0.55)); }
+.balloonsL, .balloonsR { z-index: 2; width: calc(var(--u) * 17); height: auto; bottom: calc(var(--u) * 38); }
+.balloonsL { left: -2%; }
+.balloonsR { right: -2%; animation-delay: -2.5s; }
+.hayL, .hayR, .hayC { z-index: 6; height: auto; max-width: none; filter: brightness(0.94) drop-shadow(0 0.4rem 0.5rem rgb(25 9 0 / 0.5)); }
+.hayL, .hayR { width: calc(var(--u) * 38); bottom: calc(var(--u) * 3); }
+.hayL { left: calc(50% - var(--u) * 51); }
+.hayR { left: calc(50% + var(--u) * 13); scale: -1 1; }
+.hayC { width: calc(var(--u) * 32); left: calc(50% - var(--u) * 16); bottom: calc(var(--u) * 3); }
+.can { z-index: 6; display: none; width: calc(var(--u) * 15); height: auto; bottom: calc(var(--u) * 5); }
+.cake { z-index: 9; width: calc(var(--u) * 21); height: auto; left: calc(50% - var(--u) * 10.5); bottom: 0; filter: drop-shadow(0 0.35rem 0.45rem rgb(35 14 0 / 0.75)) drop-shadow(0 0 1.8rem rgb(255 200 100 / 0.6)); }
+.straw { z-index: 8; left: 0; right: 0; bottom: calc(var(--u) * -4); height: calc(var(--u) * 13); background: center bottom / auto 100% repeat-x; pointer-events: none; }
+
+.end { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; padding: 2.6rem 1rem 7rem; background: linear-gradient(180deg, #4a2a10, #2a1708); }
+.again { display: inline-flex; align-items: center; min-height: 2.75rem; color: #ffeec2; font: 700 0.95rem var(--font-round); text-underline-offset: 0.25em; }
+
+.confetti { position: absolute; inset: 8rem 0 18rem; pointer-events: none; overflow: clip; z-index: 1; }
+.confetti i { position: absolute; top: 0; width: 0.5rem; height: 0.8rem; border-radius: 40% 15% 45% 20%; opacity: 0; animation: fall linear infinite; }
+@keyframes fall {
+  0% { transform: translate(0, -3vh) rotate(0); opacity: 0; }
+  10%, 80% { opacity: 0.85; }
+  100% { transform: translate(2.5rem, 62vh) rotate(520deg); opacity: 0; }
+}
+
+@media (min-width: 900px) {
+  .lines { padding-top: 5rem; }
+  .line > .wide { display: block; }
+  .second { top: 7rem; }
+  .copy { margin-top: 1rem; }
+  .yard { --u: min(0.78vw, 7.6px); }
+  .balloonsL { left: 15%; }
+  .balloonsR { right: 15%; }
+  .can { display: block; left: calc(50% + var(--u) * 54); }
+}
