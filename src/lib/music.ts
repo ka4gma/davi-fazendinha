@@ -1,7 +1,7 @@
 import { art } from '../config/characters.ts';
 import { onSpeaking } from './ducking.ts';
 
-/** Música do convite: 15 s do tema do Cocoricó, em loop. Volume de fundo; baixa quando um personagem fala.
+/** Música do convite: 28 s do tema do Cocoricó, em loop. Volume de fundo; baixa quando um personagem fala.
  *  Usa Web Audio (e não o volume do <audio>) porque o iPhone ignora o volume do elemento. */
 const LEVEL = 0.3;
 const DUCKED = 0.07;
