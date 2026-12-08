@@ -1,0 +1,16 @@
+FALAS DOS PERSONAGENS
+
+Coloque aqui uma gravação curta por personagem. O nome do arquivo é o mesmo do PNG em ../limpos,
+com extensão de áudio (mp3, ogg, m4a, wav, webm ou aac):
+
+  julio.mp3            Júlio
+  alipio.mp3           Alípio
+  porquinho.mp3        Astolfo
+  galinha-laco.mp3     Lilica
+  galinha-chapeu.mp3   Lola (chapéu rosa)
+  galinha-oculos.mp3   Zazá (óculos)
+
+A fala toca só quando a pessoa toca no personagem, nunca sozinha, e uma de cada vez.
+Com gravação, o balão mostra o nome do personagem; sem ela, o texto de greet em src/config/characters.ts.
+Os cortes saem de tools/cut-voices.mjs.
+Dica: 1 a 3 segundos, mp3 mono, sem silêncio no começo. Use só áudio que a família possa usar.
