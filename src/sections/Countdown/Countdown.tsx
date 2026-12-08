@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Art } from '../../components/Art';
 import { Bunting } from '../../components/Bunting/Bunting';
 import { Reveal } from '../../components/Reveal/Reveal';
@@ -46,7 +46,8 @@ export function Countdown() {
       </div>
 
       {state.status === 'counting' ? (
-        <div role="timer" aria-label={`Faltam ${plural(state.days, 'dia', 'dias')}, ${plural(state.hours, 'hora', 'horas')} e ${plural(state.minutes, 'minuto', 'minutos')}`}>
+        <div className={styles.timer} role="timer" aria-label={`Faltam ${plural(state.days, 'dia', 'dias')}, ${plural(state.hours, 'hora', 'horas')} e ${plural(state.minutes, 'minuto', 'minutos')}`}>
+          <div className={styles.plain} style={{ '--meadow': bg('meadow') } as CSSProperties} aria-hidden="true" />
           <ul className={styles.signs} aria-hidden="true">
             {(
               [
