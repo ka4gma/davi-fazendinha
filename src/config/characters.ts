@@ -15,6 +15,7 @@ export const art = {
   ready: 'assets/cocorico/limpos',
   /** falas gravadas, um arquivo por personagem, com o nome do PNG: julio.mp3, alipio.ogg... */
   voices: 'assets/cocorico/vozes',
+  music: 'assets/cocorico/musica/tema.mp3',
 } as const;
 
 /* name: como o convite se refere a ele; greet: o balão ao toque; source: arquivo original */

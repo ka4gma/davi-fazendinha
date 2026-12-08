@@ -35,8 +35,10 @@ function useMusic() {
   const player = useRef<ReturnType<typeof createMusic> | null>(null);
   const toggle = useCallback(() => {
     player.current ??= createMusic();
-    void (playing ? player.current.stop() : player.current.start());
-    setPlaying(!playing);
+    const next = !playing;
+    setPlaying(next);
+    /* se a música não carregar (sem rede, formato recusado), o botão volta a "tocar" */
+    (next ? player.current.start() : player.current.stop()).catch(() => setPlaying(false));
   }, [playing]);
   useEffect(() => {
     const hide = () => {

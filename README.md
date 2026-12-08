@@ -106,7 +106,7 @@ docs/             direção de arte, estudo e capturas da composição
 ## Ilustrações e música
 
 - Os cenários são ilustrações originais, pintadas por código no Chromium e exportadas em WebP. As únicas imagens de personagens são os recortes fornecidos pela família, em `public/assets/cocorico/`. Não há logotipo oficial: o nome do Davi usa letras coloridas próprias.
-- A música é uma toada original sintetizada no navegador (`src/lib/music.ts`). Só toca por clique e para quando a aba fica oculta.
+- A música é um trecho de 15 s do tema "Cocoricó - Abertura e Encerramento" (arquivo da família), em loop (`public/assets/cocorico/musica/tema.mp3`, gerado por `node tools/cut-music.mjs "<áudio>"`). Só toca por clique e para quando a aba fica oculta. Quando alguém toca num personagem, a música baixa de 0,30 para 0,07 enquanto ele fala e volta em seguida (`src/lib/ducking.ts`, `src/lib/music.ts`); usa Web Audio porque o iPhone ignora o volume do `<audio>`.
 - Fontes Chango, Grandstander e Andika (SIL OFL), hospedadas no próprio projeto via Fontsource.
 
 ## Verificado em 2026-12-05
