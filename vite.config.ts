@@ -46,9 +46,30 @@ function characterFiles(): Plugin {
   };
 }
 
+/** Lista, no build, as falas gravadas que existem em public/assets/cocorico/vozes. Sem arquivo, o personagem fica mudo. */
+function voiceFiles(): Plugin {
+  const dir = fileURLToPath(new URL(`./public/${art.voices}`, import.meta.url));
+  const id = 'virtual:voice-files';
+  const resolved = `\0${id}`;
+  return {
+    name: 'voice-files',
+    resolveId: (source) => (source === id ? resolved : undefined),
+    load(source) {
+      if (source !== resolved) return;
+      const found = existsSync(dir) ? readdirSync(dir).filter((f) => /\.(mp3|ogg|m4a|wav|webm|aac)$/i.test(f)) : [];
+      return `export default ${JSON.stringify(found)};`;
+    },
+    configureServer(server) {
+      server.watcher.add(dir);
+      const reload = (path: string) => path.startsWith(dir + sep) && server.ws.send({ type: 'full-reload' });
+      server.watcher.on('add', reload).on('unlink', reload);
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [react(), characterFiles()],
+  plugins: [react(), characterFiles(), voiceFiles()],
   server: { port: 5183, strictPort: true },
   preview: { port: 4183, strictPort: true },
 });

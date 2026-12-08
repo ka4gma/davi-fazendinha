@@ -1,0 +1,23 @@
+import { art } from '../config/characters.ts';
+
+/** Acha a fala gravada de um personagem: o arquivo tem o mesmo nome do PNG, com extensão de áudio. */
+export function voiceFor(file: string, voices: readonly string[]): string | null {
+  const base = file.replace(/\.[^.]+$/, '').toLowerCase();
+  const found = voices.find((v) => v.replace(/\.[^.]+$/, '').toLowerCase() === base);
+  return found ? `${art.voices}/${found}` : null;
+}
+
+let current: HTMLAudioElement | null = null;
+
+/**
+ * Toca a fala. Só é chamada a partir de um toque, nunca sozinha.
+ * Uma fala por vez: tocar outra interrompe a anterior.
+ */
+export function playVoice(src: string) {
+  current?.pause();
+  const audio = new Audio(src);
+  audio.preload = 'auto';
+  current = audio;
+  /* se o aparelho recusar (modo silencioso, formato sem suporte), o balão já cumpre o papel */
+  audio.play().catch(() => {});
+}

@@ -13,6 +13,8 @@
 export const art = {
   originals: 'assets/cocorico',
   ready: 'assets/cocorico/limpos',
+  /** falas gravadas, um arquivo por personagem, com o nome do PNG: julio.mp3, alipio.ogg... */
+  voices: 'assets/cocorico/vozes',
 } as const;
 
 /* name: como o convite se refere a ele; greet: o balão ao toque; source: arquivo original */
@@ -21,8 +23,8 @@ export const characters = {
   alipio: { name: 'o Alípio', greet: 'Ihiiiirrí!', file: 'alipio.png', source: '01_touro_cocorico.png' },
   porquinho: { name: 'o Astolfo', greet: 'Óinc! Sou o Astolfo!', file: 'porquinho.png', source: '04_porquinho.png' },
   galinhaLaco: { name: 'a Lilica', greet: 'Cocó! Sou a Lilica!', file: 'galinha-laco.png', source: '05_galinha_laco_azul.png' },
-  galinhaChapeu: { name: 'a galinha do chapéu', greet: 'Cocoricó!', file: 'galinha-chapeu.png', source: '06_galinha_chapeu.png' },
-  galinhaOculos: { name: 'a galinha de óculos', greet: 'Có-có!', file: 'galinha-oculos.png', source: '07_galinha_oculos.png' },
+  galinhaChapeu: { name: 'a Lola', greet: 'Cocoricó! Sou a Lola!', file: 'galinha-chapeu.png', source: '06_galinha_chapeu.png' },
+  galinhaOculos: { name: 'a Zazá', greet: 'Có-có! Sou a Zazá!', file: 'galinha-oculos.png', source: '07_galinha_oculos.png' },
 } as const;
 
 export type CharacterId = keyof typeof characters;

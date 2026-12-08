@@ -1,9 +1,11 @@
 import { useInView } from 'motion/react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import files from 'virtual:character-files';
+import voices from 'virtual:voice-files';
 import { characters, slots, type Slot, type SlotId } from '../../config/characters';
 import { characterState } from '../../lib/characters';
 import { useSceneryReady } from '../../lib/useSceneryReady';
+import { playVoice, voiceFor } from '../../lib/voice';
 import { CharacterSprite } from './CharacterSprite';
 import styles from './Character.module.css';
 
@@ -26,10 +28,16 @@ export function CharacterSlot({ id, order = 0 }: { id: SlotId; order?: number })
   if (!character || state === 'hidden') return null;
   const { name, greet: line, file } = character;
 
+  const voice = voiceFor(file, voices);
+  /* com gravação, o balão mostra só o nome: o texto inventado não pode contradizer a voz */
+  const label = name.replace(/^(o|a) /, '').replace(/^./, (c) => c.toUpperCase());
+  const said = voice ? label : line;
+
   const greet = () => {
+    if (voice) playVoice(voice);
     setGreeting((n) => n + 1);
     clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setGreeting(0), 1600);
+    timer.current = window.setTimeout(() => setGreeting(0), voice ? 3000 : 1600);
   };
 
   const style = (layer: number) =>
@@ -48,7 +56,7 @@ export function CharacterSlot({ id, order = 0 }: { id: SlotId; order?: number })
         <CharacterSprite {...sprite} />
         {state === 'image' && (
           <span className={styles.bubble} data-show={greeting > 0} aria-live="polite">
-            {greeting > 0 ? line : ''}
+            {greeting > 0 ? said : ''}
           </span>
         )}
         {state === 'placeholder' && (

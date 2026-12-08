@@ -44,11 +44,17 @@ Os recortes vieram do arquivo `recortes_cocorico_davi.zip`. O projeto não desen
 | Júlio | `02_julio.png` | 205×228 | A | | F |
 | Alípio | `01_touro_cocorico.png` | 392×491 | B | | L |
 | Lilica (laço azul) | `05_galinha_laco_azul.png` | 106×219 | C | | G |
-| galinha de óculos | `07_galinha_oculos.png` | 133×209 | I | | H |
-| galinha do chapéu | `06_galinha_chapeu.png` | 137×206 | J | D | M |
+| Zazá (óculos) | `07_galinha_oculos.png` | 133×209 | I | | H |
+| Lola (chapéu rosa) | `06_galinha_chapeu.png` | 137×206 | J | D | M |
 | Astolfo (porquinho) | `04_porquinho.png` | 204×192 | K | E | |
 
-A turma inteira abre o convite atrás da cerca e volta no paiol; ninguém aparece duas vezes na mesma cena. Os nomes Alípio, Lilica e Astolfo vêm de wikis de fãs (vistos em resumo de busca): confirme com a família. As outras duas galinhas ficaram sem nome. `03_touro.png` não é usado (mesmo cavalo do `01`, só a cabeça), e o nome `01_touro_cocorico.png` não bate com o desenho.
+A turma inteira abre o convite atrás da cerca e volta no paiol; ninguém aparece duas vezes na mesma cena. Os nomes Alípio, Lilica e Astolfo vêm de wikis de fãs (vistos em resumo de busca): confirme com a família. Lola (chapéu rosa) e Zazá (óculos) foram indicadas pela família. `03_touro.png` não é usado (mesmo cavalo do `01`, só a cabeça), e o nome `01_touro_cocorico.png` não bate com o desenho.
+
+### Falas gravadas
+
+Ao tocar num personagem, a gravação dele toca e o balão mostra o nome. Os áudios ficam em `public/assets/cocorico/vozes/` com o mesmo nome do PNG (`julio.mp3`, `alipio.mp3`, `porquinho.mp3`, `galinha-laco.mp3`, `galinha-chapeu.mp3`, `galinha-oculos.mp3`; também vale ogg, m4a, wav, webm e aac). A fala só toca ao toque, uma por vez, nunca sozinha. Sem arquivo, o personagem mostra o balão com o texto de `greet` (`src/config/characters.ts`).
+
+As falas atuais foram cortadas do áudio "Voz dos Personagens Cocoricó" enviado pela família: `node tools/cut-voices.mjs "<áudio>"` refaz os cortes (tempos marcados à mão no próprio script; precisa do ffmpeg).
 
 ### Trocar ou acrescentar um recorte
 
